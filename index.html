@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>EV / Hybrid SUV Comparison — Thailand 2026 (≤ 2M THB) — 20 models</title>
+<style>
+  :root{
+    --bg:#0b1020;
+    --panel:#141a33;
+    --panel-2:#1c2447;
+    --text:#e6e9f5;
+    --muted:#9aa3c7;
+    --accent:#7cf9c4;
+    --accent-2:#7aa8ff;
+    --warn:#ffcf6b;
+    --bad:#ff7a8a;
+    --good:#7cf9c4;
+    --border:#2a3260;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:'Segoe UI',Roboto,'Noto Sans Thai','Sarabun',Tahoma,sans-serif;line-height:1.55}
+  header{padding:32px 24px;background:linear-gradient(135deg,#15205a,#0b1020);border-bottom:1px solid var(--border)}
+  header h1{margin:0 0 6px;font-size:28px}
+  header p{margin:0;color:var(--muted);max-width:900px}
+  .container{max-width:1400px;margin:0 auto;padding:24px}
+  .section-title{margin:32px 0 12px;font-size:20px;color:var(--accent)}
+  .pill{display:inline-block;background:#22305f;color:#cfd6ff;padding:2px 10px;border-radius:999px;font-size:12px;margin-right:6px;margin-bottom:4px}
+  .pill.bev{background:#103d2e;color:#7cf9c4}
+  .pill.phev{background:#3d2e10;color:#ffcf6b}
+  .pill.hev{background:#2e1f3d;color:#caa8ff}
+  .pill.coupe{background:#3d1029;color:#ff9ec4}
+
+  .criteria-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:12px 0 8px}
+  .criteria-card{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:12px}
+  .criteria-card h4{margin:0 0 4px;font-size:14px;color:var(--accent-2)}
+  .criteria-card small{color:var(--muted)}
+
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 20px}
+  .filters button{background:var(--panel);border:1px solid var(--border);color:var(--text);padding:6px 14px;border-radius:999px;cursor:pointer;font-size:13px}
+  .filters button.active{background:var(--accent);color:#04241a;border-color:var(--accent)}
+
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:18px}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:14px;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden}
+  .card-body{padding:0 18px 18px;display:flex;flex-direction:column;gap:10px}
+  .card .rank{position:absolute;top:12px;right:12px;background:var(--accent);color:#04241a;font-weight:700;padding:4px 10px;border-radius:8px;font-size:13px;z-index:2;box-shadow:0 4px 12px rgba(0,0,0,0.4)}
+  .car-image{width:100%;height:220px;object-fit:cover;background:#0a0e1f;cursor:zoom-in;display:block;border-bottom:1px solid var(--border)}
+  .card h3{margin:18px 18px 0;font-size:18px}
+  .card .sub{color:var(--muted);font-size:13px;margin:-4px 18px 0}
+  .price{font-size:22px;font-weight:700;color:var(--accent)}
+  .specs{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:13px;margin-top:4px}
+  .specs div span{color:var(--muted)}
+  .scores{margin-top:6px}
+  .score-row{display:grid;grid-template-columns:140px 1fr 40px;align-items:center;gap:8px;font-size:12px;margin:3px 0}
+  .bar{height:8px;background:#2a3260;border-radius:6px;overflow:hidden}
+  .bar > div{height:100%;background:linear-gradient(90deg,var(--accent-2),var(--accent))}
+  .total{display:flex;justify-content:space-between;align-items:center;background:var(--panel-2);padding:8px 12px;border-radius:8px;margin-top:6px}
+  .total .num{font-size:20px;font-weight:700;color:var(--accent)}
+  .notes{font-size:12px;color:var(--muted);margin-top:4px}
+  .pros-cons{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px;margin-top:4px}
+  .pros, .cons{background:var(--panel-2);padding:8px 10px;border-radius:8px}
+  .pros b{color:var(--good)} .cons b{color:var(--bad)}
+  ul.tight{margin:4px 0 0;padding-left:16px}
+  ul.tight li{margin:2px 0}
+  .pill-row{padding:0 18px}
+
+  .calc{margin-top:8px;background:var(--panel-2);border-radius:10px;padding:10px}
+  .calc h5{margin:0 0 6px;font-size:13px;color:var(--accent-2);text-transform:uppercase;letter-spacing:0.5px}
+  .calc-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px}
+  .calc label{display:block;font-size:11px;color:var(--muted);margin-bottom:2px}
+  .calc input, .calc select{width:100%;padding:6px 8px;border-radius:6px;border:1px solid var(--border);background:#0e1430;color:var(--text);font-size:13px}
+  .calc .modes{display:flex;gap:4px;margin-bottom:8px}
+  .calc .modes button{flex:1;padding:5px;border:1px solid var(--border);background:#0e1430;color:var(--text);border-radius:6px;font-size:12px;cursor:pointer}
+  .calc .modes button.active{background:var(--accent-2);color:#001037;border-color:var(--accent-2);font-weight:600}
+  .calc .result{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px;font-size:12px}
+  .calc .result div{background:#0e1430;padding:6px 8px;border-radius:6px}
+  .calc .result div b{display:block;color:var(--accent);font-size:14px}
+
+  table.compare{width:100%;border-collapse:collapse;margin-top:12px;font-size:13px;background:var(--panel);border-radius:10px;overflow:hidden}
+  table.compare th, table.compare td{padding:8px 10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:middle}
+  table.compare th{background:#1b2350;color:var(--accent);font-weight:600;position:sticky;top:0}
+  table.compare tr:hover td{background:#1a234a}
+  table.compare img.thumb{width:90px;height:55px;object-fit:cover;border-radius:6px;display:block;cursor:zoom-in}
+  .scroll-x{overflow-x:auto}
+  .footnote{color:var(--muted);font-size:12px;margin-top:24px;line-height:1.6}
+  a{color:var(--accent-2)}
+  .legend{font-size:12px;color:var(--muted);margin-top:6px}
+  .stat-strip{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
+  .stat-strip .stat{background:var(--panel);border:1px solid var(--border);padding:6px 12px;border-radius:8px;font-size:13px}
+  .stat-strip .stat b{color:var(--accent)}
+
+  .lightbox{position:fixed;inset:0;background:rgba(0,0,0,0.92);display:none;align-items:center;justify-content:center;z-index:1000;cursor:zoom-out;padding:24px}
+  .lightbox.show{display:flex}
+  .lightbox img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px}
+  .lightbox .lb-caption{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#cfd6ff;font-size:14px;text-shadow:0 1px 3px black}
+  .lightbox .lb-close{position:absolute;top:18px;right:24px;color:#fff;font-size:32px;cursor:pointer;background:none;border:none}
+
+  @media (max-width:600px){
+    .specs{grid-template-columns:1fr}
+    .pros-cons{grid-template-columns:1fr}
+    .score-row{grid-template-columns:110px 1fr 36px}
+    .car-image{height:180px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="container">
+    <h1>🚙 EV / Hybrid SUV Comparison — Thailand 2026</h1>
+    <p>20 models compared, ≤ 2,000,000 THB. Focused on SUVs (full BEV + PHEV/HEV picks). All prices in Thai baht (THB), pulled from Thai market sources in Mar–May 2026. Weighted scoring tuned for a family/parent buyer + per-car finance calculator. Click any photo to enlarge.</p>
+  </div>
+</header>
+
+<div class="container">
+
+  <div class="stat-strip">
+    <div class="stat"><b id="stat-total">20</b> models</div>
+    <div class="stat"><b id="stat-bev">–</b> BEV</div>
+    <div class="stat"><b id="stat-phev">–</b> PHEV</div>
+    <div class="stat"><b id="stat-hev">–</b> HEV</div>
+    <div class="stat"><b id="stat-minprice">–</b> cheapest</div>
+    <div class="stat"><b id="stat-maxprice">–</b> priciest</div>
+  </div>
+
+  <h2 class="section-title">📊 Scoring Criteria (weighted out of 100)</h2>
+  <div class="criteria-grid">
+    <div class="criteria-card"><h4>Safety &amp; ADAS — 20%</h4><small>ANCAP/Euro NCAP, AEB, adaptive cruise, blind-spot, lane-keep. Priority for a parent driver.</small></div>
+    <div class="criteria-card"><h4>Comfort &amp; Drivability — 15%</h4><small>Ride quality, NVH, visibility, ease of parking, seat comfort.</small></div>
+    <div class="criteria-card"><h4>Range / Real-world Efficiency — 15%</h4><small>Usable range in Thai conditions; less critical for in-city driving.</small></div>
+    <div class="criteria-card"><h4>Brand Reliability &amp; Service Network — 15%</h4><small>Coverage in TH, parts availability, dealer reputation.</small></div>
+    <div class="criteria-card"><h4>Price &amp; Value — 15%</h4><small>What you get vs. what you pay; includes warranty, freebies.</small></div>
+    <div class="criteria-card"><h4>Technology &amp; Features — 10%</h4><small>Infotainment, OTA updates, smart features. Nice-to-have, not must-have.</small></div>
+    <div class="criteria-card"><h4>Resale Value — 10%</h4><small>Estimated retained value at 3–5 yrs based on brand strength in TH.</small></div>
+  </div>
+  <div class="legend">Each criterion scored 1–10, weighted, final score out of 100. Reflects a family/parent buyer profile (safety + reliability heavy).</div>
+
+  <h2 class="section-title">🔎 Filter</h2>
+  <div class="filters" id="filters">
+    <button data-filter="all" class="active">All (20)</button>
+    <button data-filter="BEV">BEV only</button>
+    <button data-filter="PHEV">PHEV</button>
+    <button data-filter="HEV">HEV (hybrid)</button>
+    <button data-filter="under1m">Under 1M ฿</button>
+    <button data-filter="1to15">1–1.5M ฿</button>
+    <button data-filter="15to2">1.5–2M ฿</button>
+  </div>
+
+  <h2 class="section-title">🏆 Cars (ranked by weighted score)</h2>
+  <div class="cards" id="cards"></div>
+
+  <h2 class="section-title">📋 Full Comparison Table</h2>
+  <div class="scroll-x">
+    <table class="compare" id="compareTable"></table>
+  </div>
+
+  <h2 class="section-title">🎯 Recommendations for Your Mom</h2>
+  <div class="criteria-grid">
+    <div class="criteria-card">
+      <h4>💰 Best Value Pick</h4>
+      <small><b>BYD Atto 3 Extended</b> — Mature platform, strong warranty, big TH dealer net. ~770K. The "no regrets" choice.</small>
+    </div>
+    <div class="criteria-card">
+      <h4>👵 Easiest for a Parent</h4>
+      <small><b>Honda CR-V e:HEV</b> — Zero charging anxiety, Honda reliability, nationwide service, refined. ~1.39M.</small>
+    </div>
+    <div class="criteria-card">
+      <h4>🛡️ Safest All-rounder</h4>
+      <small><b>Volvo EX30</b> — Strongest safety, premium interior, compact. ~1.59M.</small>
+    </div>
+    <div class="criteria-card">
+      <h4>🚀 Tech &amp; Range Leader</h4>
+      <small><b>XPeng G6 Long Range</b> — Best driving exp + 755 km CLTC range. ~1.6M.</small>
+    </div>
+    <div class="criteria-card">
+      <h4>🔋 Best PHEV (Both Worlds)</h4>
+      <small><b>JAECOO 7 SHS</b> or <b>BYD Sealion 6 DM-i</b> — Drive 80–100 km on battery + petrol fallback. ~900K–1M.</small>
+    </div>
+    <div class="criteria-card">
+      <h4>💎 Premium Splurge</h4>
+      <small><b>Tesla Model Y</b> — Best charging network access, top global resale. ~1.62M.</small>
+    </div>
+    <div class="criteria-card">
+      <h4>💵 Best Discount Play</h4>
+      <small><b>MG HS PHEV</b> — ~฿480K off MSRP (819–899K promo). Mid-size PHEV, mature MG dealer network.</small>
+    </div>
+    <div class="criteria-card">
+      <h4>🅿️ Easiest to Park</h4>
+      <small><b>Toyota Yaris Cross HEV</b> or <b>Honda HR-V e:HEV</b> — Small footprint, light steering, Japanese reliability.</small>
+    </div>
+  </div>
+
+  <div class="footnote">
+    <b>Notes &amp; methodology:</b>
+    <ul>
+      <li>Prices are official 2026 Thailand MSRP / latest promo from manufacturer / Autolife / Headlight Mag / 9CarThai / car250 — verify with a dealer (Motor Show / Big Motor Sale often have ฿30–480K discounts).</li>
+      <li>"Flat rate" interest is the typical quoted rate for car loans in Thailand (e.g. 2.49% per year flat). It is <b>not</b> the same as effective APR — flat rate × ~1.85 ≈ effective APR.</li>
+      <li>Calculator formula (flat): <code>monthly = (P + P × r × yrs) / months</code>. Effective: standard amortization.</li>
+      <li>Scoring is opinionated, reflecting a parent/family-buyer profile (safety + reliability heavy). Adjust mentally if priorities differ.</li>
+      <li>Range numbers are NEDC/CLTC (China) for most Chinese brands → real-world ~70–80% of quoted. WLTP shown where available.</li>
+      <li>Images sourced from Wikimedia Commons (CC BY-SA). Photos may show different trim / model year than Thai-market spec quoted.</li>
+    </ul>
+  </div>
+
+  <div class="footnote">
+    <b>Price &amp; spec sources (Thai market):</b>
+    <ul>
+      <li><a href="https://autolifethailand.tv/official-price-discount-byd-sealion-7-motor-show-2026/" target="_blank">BYD Sealion 7 — Autolife Thailand</a></li>
+      <li><a href="https://www.bydchonburi.com/blog/byd-price-list-thailand" target="_blank">BYD full price list 2026 — BYD Chonburi</a></li>
+      <li><a href="https://autolifethailand.tv/official-price-xpeng-g6-ev-bev-premium-suv-thailand/" target="_blank">XPeng G6 — Autolife Thailand</a></li>
+      <li><a href="https://www.checkraka.com/car/tesla/model-y/" target="_blank">Tesla Model Y Thailand — Checkraka</a></li>
+      <li><a href="https://www.car250.com/deepal-s07-my2026.html" target="_blank">Deepal S07 MY2026 — car250</a></li>
+      <li><a href="https://www.9carthai.com/new-mg-zs-ev-price/" target="_blank">MG ZS EV / MG HS PHEV — 9CarThai</a></li>
+      <li><a href="https://autolifethailand.tv/official-price-toyota-corolla-cross-my2026/" target="_blank">Toyota Corolla Cross MY2026 — Autolife</a></li>
+      <li><a href="https://autolifethailand.tv/official-price-toyota-yaris-cross-hev-my2026/" target="_blank">Toyota Yaris Cross HEV MY2026 — Autolife</a></li>
+      <li><a href="https://www.grandprix.co.th/honda-thailand-announed-new-cr-v-ehev-2026-official-price/" target="_blank">Honda CR-V e:HEV 2026 — Grandprix</a></li>
+      <li><a href="https://autolifethailand.tv/official-price-honda-hr-v-ehev-feb-2026/" target="_blank">Honda HR-V e:HEV — Autolife</a></li>
+      <li><a href="https://www.headlightmag.com/official-price-jaecoo-7-shs-plug-in-hybrid/" target="_blank">JAECOO 7 SHS — Headlight Mag</a></li>
+      <li><a href="https://autolifethailand.tv/official-price-jaecoo-6-ev-cbu-jan-2026/" target="_blank">JAECOO 6 EV — Autolife</a></li>
+      <li><a href="https://autostation.com/cars/gwm-haval-pricing-campaign-thailand/" target="_blank">Haval H6 HEV / PHEV — AutoStation</a></li>
+      <li><a href="https://www.checkraka.com/car/aion/y-plus/" target="_blank">AION Y Plus — Checkraka</a></li>
+      <li><a href="https://autolifethailand.tv/official-price-geely-ex5-may-2026/" target="_blank">Geely EX5 — Autolife</a></li>
+      <li><a href="https://autolifethailand.tv/official-price-zeekr-x-my2026-ev-bev-thailand/" target="_blank">Zeekr X MY2026 — Autolife</a></li>
+    </ul>
+  </div>
+
+</div>
+
+<div class="lightbox" id="lightbox">
+  <button class="lb-close" id="lbClose" aria-label="Close">&times;</button>
+  <img id="lbImg" alt="" />
+  <div class="lb-caption" id="lbCaption"></div>
+</div>
+
+<script>
+const WEIGHTS = {
+  safety: 20, comfort: 15, range: 15, brand: 15, value: 15, tech: 10, resale: 10
+};
+
+const CARS = [
+  // -------- ORIGINAL 10 --------
+  {
+    id:"byd-atto3", name:"BYD Atto 3 Extended", image:"img/byd-atto3.jpg",
+    type:"BEV", body:"Compact SUV",
+    priceDisplay:"669,900 – 769,900 ฿", priceCalc:769900,
+    specs:{"Battery":"60.5 kWh (Blade LFP)","Range (NEDC)":"480 km","0–100 km/h":"7.3 s","Power":"150 kW (204 hp)","Drive":"FWD","Seats":"5","Boot":"440 L","Warranty":"6 yr car / 8 yr battery"},
+    scores:{ safety:8, comfort:8, range:7, brand:9, value:10, tech:7, resale:7 },
+    pros:["Strong TH dealer network (largest EV brand)","Excellent battery warranty","Quirky-fun interior, well-built","80k+ sold in TH — proven"],
+    cons:["NEDC range optimistic (real ~360 km)","Cabin design polarising","Software not as polished as XPeng/Tesla"],
+    note:"The most de-risked EV choice for a parent in Thailand."
+  },
+  {
+    id:"byd-sealion7", name:"BYD Sealion 7 Premium", image:"img/byd-sealion7.png",
+    type:"BEV", body:"Mid-size SUV",
+    priceDisplay:"1,199,900 – 1,299,900 ฿", priceCalc:1199900,
+    specs:{"Battery":"82.5 kWh (Blade LFP)","Range (CLTC)":"567 km","0–100 km/h":"6.7 s","Power":"230 kW (313 hp)","Drive":"RWD (AWD opt.)","Seats":"5","Boot":"500 L","Warranty":"6 yr car / 8 yr battery"},
+    scores:{ safety:9, comfort:9, range:8, brand:9, value:8, tech:8, resale:7 },
+    pros:["Bigger, plusher than Atto 3","Strong performance","Big BYD service network","5-star Euro NCAP equivalent"],
+    cons:["CBU import — longer wait","Heavier, less nimble in city","Software not Tesla-tier"],
+    note:"The 'grown-up' BYD — best balance of comfort and value in mid-size."
+  },
+  {
+    id:"byd-sealion6", name:"BYD Sealion 6 DM-i Premium", image:"img/byd-sealion6.jpg",
+    type:"PHEV", body:"Mid-size SUV",
+    priceDisplay:"899,900 – 1,039,900 ฿", priceCalc:1039900,
+    specs:{"System":"1.5L + e-motor PHEV","EV range":"~80 km (NEDC)","Total range":"1,100+ km","0–100 km/h":"8.5 s","Power":"160 kW combined","Drive":"FWD","Seats":"5","Warranty":"6 yr car / 8 yr battery"},
+    scores:{ safety:8, comfort:8, range:10, brand:9, value:9, tech:7, resale:6 },
+    pros:["No charging anxiety — petrol too","80 km daily EV-only","Strong dealer network","Lower up-front than Sealion 7"],
+    cons:["More mechanical complexity","PHEV resale in TH uncertain","Heavier than Atto 3"],
+    note:"Best pick if home charging is unreliable or she does long trips."
+  },
+  {
+    id:"mg-zs-ev", name:"MG ZS EV (D / X)", image:"img/mg-zs-ev.jpg",
+    type:"BEV", body:"Compact SUV",
+    priceDisplay:"829,900 – 899,900 ฿", priceCalc:899900,
+    specs:{"Battery":"50.6 kWh","Range (NEDC)":"403 km","0–100 km/h":"8.6 s","Power":"130 kW","Drive":"FWD","Seats":"5","Boot":"359 L","Warranty":"8 yr battery"},
+    scores:{ safety:7, comfort:7, range:6, brand:7, value:8, tech:6, resale:5 },
+    pros:["Affordable EV SUV","MG has decent TH coverage","Easy to drive, light steering"],
+    cons:["Older platform","Build quality not class-leading","Dated software","Resale weaker than BYD"],
+    note:"Solid budget pick but segment has moved on — BYD Atto 3 better at +฿100K."
+  },
+  {
+    id:"xpeng-g6", name:"XPeng G6 Long Range", image:"img/xpeng-g6.jpg",
+    type:"BEV", body:"Coupe SUV",
+    priceDisplay:"1,189,000 – 1,599,000 ฿", priceCalc:1599000,
+    specs:{"Battery":"87.5 kWh","Range (CLTC)":"755 km","0–100 km/h":"6.7 s","Power":"218 kW","Drive":"RWD","Seats":"5","Charging":"800V — 20–80% in 20 min","Warranty":"5 yr car / 8 yr battery"},
+    scores:{ safety:9, comfort:9, range:10, brand:7, value:8, tech:10, resale:7 },
+    pros:["Class-leading 755 km CLTC range","800V ultra-fast charging","Best-in-class ADAS","Premium interior, OTA"],
+    cons:["XPeng dealer network small in TH","New brand — long-term reliability TBD","Coupe roofline = less rear headroom"],
+    note:"Best 'future-proof' BEV. Slight after-sales risk vs. BYD."
+  },
+  {
+    id:"deepal-s07", name:"Deepal S07", image:"img/deepal-s07.jpg",
+    type:"BEV", body:"Mid-size SUV",
+    priceDisplay:"~1,119,000 ฿", priceCalc:1119000,
+    specs:{"Battery":"66.8 / 79.97 kWh","Range (CLTC)":"475 / 620 km","0–100 km/h":"7.5 s","Power":"160 kW","Drive":"RWD","Seats":"5","Warranty":"8 yr battery"},
+    scores:{ safety:8, comfort:8, range:7, brand:6, value:8, tech:8, resale:5 },
+    pros:["Roomy, futuristic interior","Backed by Changan (big group)","Aggressive pricing for the size","Good ride quality"],
+    cons:["Newer brand in TH","Resale uncertain","Software less mature"],
+    note:"Interesting alternative but riskier than BYD on service."
+  },
+  {
+    id:"volvo-ex30", name:"Volvo EX30 Ultra", image:"img/volvo-ex30.jpg",
+    type:"BEV", body:"Compact SUV",
+    priceDisplay:"~1,590,000 ฿", priceCalc:1590000,
+    specs:{"Battery":"69 kWh","Range (WLTP)":"480 km","0–100 km/h":"3.6 s (Twin) / 5.7 s","Power":"315 kW (Twin)","Drive":"AWD / RWD","Seats":"5","Boot":"318 L","Warranty":"5 yr / 8 yr battery"},
+    scores:{ safety:10, comfort:9, range:7, brand:9, value:6, tech:9, resale:8 },
+    pros:["Class-leading safety (Volvo DNA)","Premium feel, compact = easy parking","Minimalist Scandinavian interior","Strong resale globally"],
+    cons:["Pricey for the size","Small boot","Single-screen UX takes adjustment","Built in China"],
+    note:"Most 'parent-friendly' premium option. If safety is paramount, this wins."
+  },
+  {
+    id:"tesla-model-y", name:"Tesla Model Y RWD (2025)", image:"img/tesla-model-y.jpg",
+    type:"BEV", body:"Mid-size SUV",
+    priceDisplay:"1,624,000 – 1,899,000 ฿", priceCalc:1624000,
+    specs:{"Battery":"~60 kWh (LFP)","Range (WLTP)":"455 km","0–100 km/h":"6.9 s","Power":"220 kW","Drive":"RWD","Seats":"5","Boot":"854 L (w/frunk)","Warranty":"4 yr car / 8 yr battery"},
+    scores:{ safety:9, comfort:8, range:8, brand:9, value:7, tech:10, resale:9 },
+    pros:["Tesla Supercharger network in TH","Best-in-class software & OTA","Strongest global resale","Huge cargo capacity"],
+    cons:["Firm ride","Minimalist interior may feel sparse","Service centers fewer than BYD","Build quality variable"],
+    note:"The premium tech pick. Best if you value charging-network access."
+  },
+  {
+    id:"honda-crv-ehev", name:"Honda CR-V e:HEV ES", image:"img/honda-crv-ehev.jpg",
+    type:"HEV", body:"Mid-size SUV",
+    priceDisplay:"1,390,000 – 1,599,000 ฿", priceCalc:1390000,
+    specs:{"System":"2.0L Atkinson + e-motor","Fuel economy":"~20 km/L","Range":"~1,000 km","0–100 km/h":"9.0 s","Power":"135 kW combined","Drive":"FWD / AWD","Seats":"5 (7-seat ES+ avail.)","Warranty":"5 yr / 10 yr battery"},
+    scores:{ safety:9, comfort:10, range:10, brand:10, value:7, tech:7, resale:9 },
+    pros:["Zero charging anxiety","Best-in-class Honda reliability","Nationwide service","Refined ride, spacious","Strong resale"],
+    cons:["Not a true EV — still uses petrol","Pricier than BEV equivalents","Lower tech vs. Chinese BEVs"],
+    note:"The 'safe & sensible' pick. Best if she does inter-province trips."
+  },
+  {
+    id:"toyota-cross-hev", name:"Toyota Corolla Cross HEV Premium", image:"img/toyota-cross-hev.jpg",
+    type:"HEV", body:"Compact SUV",
+    priceDisplay:"989,000 – 1,254,000 ฿", priceCalc:1094000,
+    specs:{"System":"1.8L + e-motor","Fuel economy":"~23 km/L","Range":"~1,000 km","0–100 km/h":"11 s","Power":"90 kW combined","Drive":"FWD","Seats":"5","Warranty":"3 yr / 10 yr hybrid battery"},
+    scores:{ safety:8, comfort:8, range:10, brand:10, value:8, tech:6, resale:10 },
+    pros:["Toyota = best service network in TH","Top resale value in this list","Proven hybrid tech (Prius lineage)","Smaller, easier to park"],
+    cons:["Not an EV — engine driving feel","Less spacious than CR-V","Interior plain vs. Chinese rivals"],
+    note:"Most 'safe' pick for a non-tech-savvy parent. Resale is excellent."
+  },
+
+  // -------- 10 NEW MODELS --------
+  {
+    id:"jaecoo-7-shs", name:"JAECOO 7 SHS (PHEV)", image:"img/jaecoo-7-shs.png",
+    type:"PHEV", body:"Mid-size SUV",
+    priceDisplay:"899,000 – 999,000 ฿ (promo: 799–899K)", priceCalc:999000,
+    specs:{"System":"1.5L turbo PHEV","Battery":"18.3 kWh","EV range":"106 km (NEDC)","Total range":"1,300 km","Power":"347 hp combined","Drive":"2WD","Seats":"5","Warranty":"10 yr engine (promo)"},
+    scores:{ safety:8, comfort:8, range:10, brand:7, value:9, tech:8, resale:6 },
+    pros:["Longest EV-only range of any PHEV here (106 km)","Aggressive pricing","Range Rover Evoque-inspired styling","DC fast-charging on PHEV"],
+    cons:["Chery/JAECOO dealer network newer in TH","Resale value unproven","Slightly heavier than rivals"],
+    note:"Hottest new PHEV in TH. Best EV-range PHEV here — could daily-drive on electricity."
+  },
+  {
+    id:"jaecoo-6-ev", name:"JAECOO 6 EV", image:"img/jaecoo-6-ev.png",
+    type:"BEV", body:"Compact SUV (rugged)",
+    priceDisplay:"849,000 – 1,049,000 ฿", priceCalc:1049000,
+    specs:{"Battery":"65.69 kWh","Range (NEDC)":"426 km / (WLTP) 371 km","0–100 km/h":"7.8 s","Power":"150–215 kW","Drive":"2WD / 4WD","Seats":"5","Warranty":"8 yr / 200,000 km"},
+    scores:{ safety:7, comfort:7, range:6, brand:7, value:8, tech:7, resale:5 },
+    pros:["Distinctive boxy off-road styling","4WD available","Free home charger included","Excellent 8-yr warranty"],
+    cons:["Boxy shape = worse aerodynamics","Real range lower than Atto 3","Newer brand, fewer dealers","Heavier"],
+    note:"Different vibe — for someone who wants a 'mini G-Wagon' look. Not the most efficient pick."
+  },
+  {
+    id:"mg-hs-phev", name:"MG HS PHEV (D / X Sunroof)", image:"img/mg-hs-phev.jpg",
+    type:"PHEV", body:"Mid-size SUV",
+    priceDisplay:"1,299,000 – 1,379,000 ฿ (promo: 819–899K — save ฿480K)", priceCalc:1379000,
+    specs:{"System":"1.5L turbo + 2 motors","Battery":"24.7 kWh","EV range":"~100 km (NEDC)","Total range":"1,000+ km","Power":"284 hp combined","Drive":"FWD","Seats":"5","Warranty":"4 yr / 8 yr battery"},
+    scores:{ safety:8, comfort:8, range:10, brand:7, value:10, tech:7, resale:5 },
+    pros:["Huge ~฿480K discount makes value insane","Bigger than ZS EV","MG dealer network mature in TH","Strong power"],
+    cons:["MG resale weaker than BYD/Toyota","Older infotainment","Heavier","Steep MSRP if promo ends"],
+    note:"Best 'discount play' in the market right now. If promo holds, unbeatable value."
+  },
+  {
+    id:"haval-h6-hev", name:"Haval H6 HEV Ultra", image:"img/haval-h6-hev.jpg",
+    type:"HEV", body:"Mid-size SUV",
+    priceDisplay:"929,000 – 1,229,000 ฿", priceCalc:1229000,
+    specs:{"System":"1.5L turbo + e-motor","Fuel economy":"~21 km/L","Range":"~1,000 km","0–100 km/h":"7.8 s","Power":"180 kW combined","Drive":"FWD","Seats":"5","Warranty":"5 yr / 8 yr battery"},
+    scores:{ safety:8, comfort:8, range:10, brand:7, value:9, tech:7, resale:6 },
+    pros:["Big mid-size SUV at HEV price","Strong feature load","No charging anxiety","GWM dealer network growing"],
+    cons:["GWM after-sales mixed reviews","Resale weaker than Honda/Toyota HEV","Software dated"],
+    note:"Bigger than Corolla Cross HEV at similar price. Worth a look if size matters."
+  },
+  {
+    id:"haval-h6-phev", name:"Haval H6 PHEV Ultra", image:"img/haval-h6-phev.png",
+    type:"PHEV", body:"Mid-size SUV",
+    priceDisplay:"1,049,000 – 1,149,000 ฿", priceCalc:1149000,
+    specs:{"System":"1.5L turbo + 2 motors","Battery":"34.9 kWh","EV range":"~180 km (NEDC)","Total range":"1,000+ km","0–100 km/h":"7.6 s","Power":"240 kW combined","Drive":"FWD","Seats":"5","Warranty":"5 yr / 8 yr battery"},
+    scores:{ safety:8, comfort:8, range:10, brand:7, value:8, tech:7, resale:6 },
+    pros:["~180 km EV-only range (best PHEV here)","Same size as H6 HEV","Strong power","Long total range"],
+    cons:["Pricier than the HEV","Heavier","GWM resale uncertain","Less proven than Sealion 6"],
+    note:"If you can charge at home, the longer EV range justifies vs. the HEV version."
+  },
+  {
+    id:"aion-y-plus", name:"AION Y Plus 490 Premium", image:"img/aion-y-plus.jpg",
+    type:"BEV", body:"Compact SUV (MPV-style)",
+    priceDisplay:"769,900 – 829,900 ฿", priceCalc:829900,
+    specs:{"Battery":"63.4 kWh","Range (NEDC)":"490 km","0–100 km/h":"9.5 s","Power":"150 kW","Drive":"FWD","Seats":"5","Boot":"410 L","Warranty":"8 yr / 160,000 km"},
+    scores:{ safety:7, comfort:7, range:6, brand:7, value:9, tech:6, resale:5 },
+    pros:["Roomy MPV-like interior","Aggressive promo package","GAC backed (Toyota partner)","Strong warranty"],
+    cons:["Styling polarising","Driving dynamics underwhelming","GAC dealer network still building","Resale unclear"],
+    note:"Strong value if you prioritise interior space over driving feel."
+  },
+  {
+    id:"geely-ex5", name:"Geely EX5 MAX+", image:"img/geely-ex5.jpg",
+    type:"BEV", body:"Compact SUV",
+    priceDisplay:"759,000 – 929,000 ฿", priceCalc:929000,
+    specs:{"Battery":"60.2 / 68.4 kWh","Range (NEDC)":"430 / 525 km","0–100 km/h":"7.0 s","Power":"160 kW","Drive":"FWD","Seats":"5","Warranty":"6 yr car / 8 yr battery"},
+    scores:{ safety:8, comfort:8, range:8, brand:7, value:10, tech:8, resale:6 },
+    pros:["Excellent value for spec/range","Geely Group = Volvo/Zeekr DNA","6-yr car warranty","Free 24-hr emergency 5 yr"],
+    cons:["Geely brand still building in TH","Resale value TBD","CBU import"],
+    note:"Sleeper pick — Geely Group quality at near-MG money. Real challenger to Atto 3."
+  },
+  {
+    id:"zeekr-x", name:"Zeekr X (Standard / Flagship AWD)", image:"img/zeekr-x.jpg",
+    type:"BEV", body:"Compact SUV (premium)",
+    priceDisplay:"899,000 – 1,069,000 ฿ (down from 1.37M)", priceCalc:1069000,
+    specs:{"Battery":"61–66 kWh","Range (NEDC)":"450–470 km","0–100 km/h":"5.6 s (AWD)","Power":"315 kW (AWD)","Drive":"RWD / AWD","Seats":"5","Charging":"22 kW AC / 150 kW DC","Warranty":"5 yr / 8 yr battery"},
+    scores:{ safety:9, comfort:9, range:7, brand:7, value:8, tech:9, resale:7 },
+    pros:["Premium feel at compact price","฿300K price cut for 2026","Geely-Group platform (Volvo cousin)","Strong tech & build"],
+    cons:["Smaller than mid-size rivals","Dealer network still growing","Quirky interior"],
+    note:"Premium compact for the price of a regular Chinese EV. Excellent value play in 2026."
+  },
+  {
+    id:"honda-hrv-ehev", name:"Honda HR-V e:HEV (E / EL / RS)", image:"img/honda-hrv-ehev.jpg",
+    type:"HEV", body:"Compact SUV",
+    priceDisplay:"949,000 – 1,179,000 ฿ (promo: 889–1,119K)", priceCalc:1119000,
+    specs:{"System":"1.5L + e-motor","Fuel economy":"~25 km/L","Range":"~1,100 km","0–100 km/h":"10.6 s","Power":"96 kW combined","Drive":"FWD","Seats":"5","Warranty":"5 yr / 10 yr battery"},
+    scores:{ safety:8, comfort:9, range:10, brand:10, value:7, tech:6, resale:9 },
+    pros:["Honda reliability — top tier in TH","Smaller than CR-V, easier to park","Refined ride, good NVH","Best fuel economy in class"],
+    cons:["Older platform","Less spacious than CR-V","Tech feels dated vs. Chinese rivals"],
+    note:"Sweet spot for a parent who wants Honda reliability without CR-V size/price."
+  },
+  {
+    id:"toyota-yaris-cross", name:"Toyota Yaris Cross HEV (Smart/Premium/Nightshade)", image:"img/toyota-yaris-cross.jpg",
+    type:"HEV", body:"Subcompact SUV (B-SUV)",
+    priceDisplay:"789,000 – 929,000 ฿", priceCalc:899000,
+    specs:{"System":"1.5L 3-cyl + e-motor","Fuel economy":"~27 km/L","Range":"~1,000 km","0–100 km/h":"11.5 s","Power":"85 kW combined","Drive":"FWD","Seats":"5","Warranty":"3 yr / 10 yr hybrid battery"},
+    scores:{ safety:8, comfort:7, range:10, brand:10, value:8, tech:6, resale:10 },
+    pros:["Best resale in this list","Best fuel economy here","Smallest = easiest in city","Toyota service everywhere","TH-built"],
+    cons:["Smallest cabin — tight for 4 adults","Less power","Plain interior","No fancy ADAS"],
+    note:"If parking & resale matter most, this is the answer. Boring but bulletproof."
+  }
+];
+
+function computeTotal(scores){
+  let total = 0;
+  for (const k in WEIGHTS){
+    total += scores[k] * WEIGHTS[k] / 10;
+  }
+  return Math.round(total*10)/10;
+}
+
+const CRIT_LABELS = {
+  safety:"Safety & ADAS", comfort:"Comfort & Drive", range:"Range/Efficiency",
+  brand:"Brand & Service", value:"Price & Value", tech:"Technology", resale:"Resale Value"
+};
+
+function fmtBaht(n){ return n.toLocaleString('en-US') + " ฿"; }
+
+function renderStats(){
+  document.getElementById('stat-total').textContent = CARS.length;
+  document.getElementById('stat-bev').textContent = CARS.filter(c=>c.type==='BEV').length;
+  document.getElementById('stat-phev').textContent = CARS.filter(c=>c.type==='PHEV').length;
+  document.getElementById('stat-hev').textContent = CARS.filter(c=>c.type==='HEV').length;
+  const prices = CARS.map(c=>c.priceCalc);
+  document.getElementById('stat-minprice').textContent = fmtBaht(Math.min(...prices));
+  document.getElementById('stat-maxprice').textContent = fmtBaht(Math.max(...prices));
+}
+
+function renderCards(filter){
+  const ranked = CARS.map(c => ({...c, total: computeTotal(c.scores)}))
+                     .sort((a,b)=> b.total - a.total);
+  const filtered = ranked.filter(c => {
+    if (filter==="all") return true;
+    if (filter==="BEV"||filter==="PHEV"||filter==="HEV") return c.type===filter;
+    if (filter==="under1m") return c.priceCalc < 1000000;
+    if (filter==="1to15") return c.priceCalc >= 1000000 && c.priceCalc < 1500000;
+    if (filter==="15to2") return c.priceCalc >= 1500000 && c.priceCalc <= 2000000;
+    return true;
+  });
+
+  const container = document.getElementById('cards');
+  container.innerHTML = filtered.map((c) => {
+    const overallRank = ranked.findIndex(x=>x.id===c.id)+1;
+    const specsHtml = Object.entries(c.specs).map(([k,v]) => `<div><span>${k}:</span> ${v}</div>`).join('');
+    const scoresHtml = Object.entries(c.scores).map(([k,v]) => `
+      <div class="score-row">
+        <span>${CRIT_LABELS[k]}</span>
+        <div class="bar"><div style="width:${v*10}%"></div></div>
+        <span>${v}/10</span>
+      </div>`).join('');
+    const prosHtml = c.pros.map(p=>`<li>${p}</li>`).join('');
+    const consHtml = c.cons.map(p=>`<li>${p}</li>`).join('');
+    const pillClass = c.type.toLowerCase();
+    const coupePill = c.body.includes('Coupe') ? '<span class="pill coupe">Coupe SUV</span>' : '';
+
+    return `
+    <div class="card" data-type="${c.type}" data-price="${c.priceCalc}">
+      <div class="rank">#${overallRank} · ${c.total}/100</div>
+      <img class="car-image" src="${c.image}" alt="${c.name}" loading="lazy"
+           data-name="${c.name}" data-full="${c.image}" />
+      <h3>${c.name}</h3>
+      <div class="sub">${c.body}</div>
+      <div class="pill-row">
+        <span class="pill ${pillClass}">${c.type}</span>
+        ${coupePill}
+      </div>
+      <div class="card-body">
+        <div class="price">${c.priceDisplay}</div>
+
+        <div class="specs">${specsHtml}</div>
+
+        <div class="scores">${scoresHtml}</div>
+        <div class="total"><span>Weighted score</span><span class="num">${c.total}/100</span></div>
+
+        <div class="pros-cons">
+          <div class="pros"><b>👍 Pros</b><ul class="tight">${prosHtml}</ul></div>
+          <div class="cons"><b>👎 Cons</b><ul class="tight">${consHtml}</ul></div>
+        </div>
+        <div class="notes"><b>Verdict:</b> ${c.note}</div>
+
+        <div class="calc" data-car="${c.id}" data-price="${c.priceCalc}">
+          <h5>💵 Financing Calculator</h5>
+          <div class="modes">
+            <button class="mode-btn active" data-mode="cash">Cash</button>
+            <button class="mode-btn" data-mode="loan">Loan (Down + Installments)</button>
+          </div>
+          <div class="loan-fields" style="display:none">
+            <div class="calc-row">
+              <div><label>Vehicle price (฿)</label>
+                <input class="price-input" type="number" value="${c.priceCalc}" /></div>
+              <div><label>Down payment (%)</label>
+                <input class="down-pct" type="number" value="25" min="0" max="100" step="1" /></div>
+            </div>
+            <div class="calc-row">
+              <div><label>Loan term (months)</label>
+                <select class="term"><option>24</option><option>36</option><option>48</option><option selected>60</option><option>72</option><option>84</option></select></div>
+              <div><label>Interest rate (%/yr)</label>
+                <input class="rate" type="number" value="2.49" step="0.01" min="0" /></div>
+            </div>
+            <div class="calc-row">
+              <div><label>Rate type</label>
+                <select class="rate-type">
+                  <option value="flat" selected>Flat rate (Thai standard)</option>
+                  <option value="effective">Effective rate (reducing balance)</option>
+                </select></div>
+              <div><label>Down payment (฿)</label>
+                <input class="down-amt" type="number" value="${Math.round(c.priceCalc*0.25)}" /></div>
+            </div>
+            <div class="result loan-result">
+              <div><span>Monthly</span><b class="r-monthly">–</b></div>
+              <div><span>Total interest</span><b class="r-interest">–</b></div>
+              <div><span>Total paid</span><b class="r-total">–</b></div>
+              <div><span>Effective APR ≈</span><b class="r-apr">–</b></div>
+            </div>
+          </div>
+          <div class="cash-fields">
+            <div class="calc-row">
+              <div><label>Vehicle price (฿)</label>
+                <input class="price-input-cash" type="number" value="${c.priceCalc}" /></div>
+              <div><label>Cash discount (฿)</label>
+                <input class="discount" type="number" value="0" /></div>
+            </div>
+            <div class="result">
+              <div><span>Out-the-door (approx.)</span><b class="r-otd">–</b></div>
+              <div><span>+ Insurance/reg (~5%)</span><b class="r-otd-extra">–</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+
+  attachCalcListeners();
+  attachLightbox();
+}
+
+function attachCalcListeners(){
+  document.querySelectorAll('.calc').forEach(calc => {
+    const modeBtns = calc.querySelectorAll('.mode-btn');
+    const loanFields = calc.querySelector('.loan-fields');
+    const cashFields = calc.querySelector('.cash-fields');
+
+    modeBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        modeBtns.forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+        if (btn.dataset.mode==='loan'){
+          loanFields.style.display='block';
+          cashFields.style.display='none';
+        } else {
+          loanFields.style.display='none';
+          cashFields.style.display='block';
+        }
+        computeCalc(calc);
+      });
+    });
+
+    const priceInput = calc.querySelector('.price-input');
+    const downPct = calc.querySelector('.down-pct');
+    const downAmt = calc.querySelector('.down-amt');
+
+    downPct.addEventListener('input', () => {
+      const p = parseFloat(priceInput.value)||0;
+      downAmt.value = Math.round(p * (parseFloat(downPct.value)||0)/100);
+      computeCalc(calc);
+    });
+    downAmt.addEventListener('input', () => {
+      const p = parseFloat(priceInput.value)||0;
+      if (p>0) downPct.value = ((parseFloat(downAmt.value)||0)/p*100).toFixed(1);
+      computeCalc(calc);
+    });
+
+    calc.querySelectorAll('input, select').forEach(el => {
+      el.addEventListener('input', () => computeCalc(calc));
+      el.addEventListener('change', () => computeCalc(calc));
+    });
+
+    computeCalc(calc);
+  });
+}
+
+function computeCalc(calc){
+  const priceCash = parseFloat(calc.querySelector('.price-input-cash').value)||0;
+  const discount = parseFloat(calc.querySelector('.discount').value)||0;
+  const otd = priceCash - discount;
+  calc.querySelector('.r-otd').textContent = fmtBaht(Math.max(0,otd));
+  calc.querySelector('.r-otd-extra').textContent = fmtBaht(Math.round(otd*1.05));
+
+  const price = parseFloat(calc.querySelector('.price-input').value)||0;
+  const downAmt = parseFloat(calc.querySelector('.down-amt').value)||0;
+  const principal = Math.max(0, price - downAmt);
+  const months = parseInt(calc.querySelector('.term').value)||60;
+  const ratePct = parseFloat(calc.querySelector('.rate').value)||0;
+  const rateType = calc.querySelector('.rate-type').value;
+
+  let monthly=0, totalInterest=0, totalPaid=0, apr=0;
+  if (principal>0 && months>0){
+    if (rateType==='flat'){
+      const years = months/12;
+      const interest = principal * (ratePct/100) * years;
+      totalInterest = interest;
+      totalPaid = principal + interest;
+      monthly = totalPaid / months;
+      apr = ratePct * 1.85;
+    } else {
+      const r = (ratePct/100)/12;
+      if (r === 0){ monthly = principal / months; }
+      else { monthly = principal * (r*Math.pow(1+r,months)) / (Math.pow(1+r,months) - 1); }
+      totalPaid = monthly * months;
+      totalInterest = totalPaid - principal;
+      apr = ratePct;
+    }
+  }
+  calc.querySelector('.r-monthly').textContent = fmtBaht(Math.round(monthly));
+  calc.querySelector('.r-interest').textContent = fmtBaht(Math.round(totalInterest));
+  calc.querySelector('.r-total').textContent = fmtBaht(Math.round(totalPaid + downAmt));
+  calc.querySelector('.r-apr').textContent = apr.toFixed(2) + " %";
+}
+
+function renderTable(){
+  const ranked = CARS.map(c => ({...c, total: computeTotal(c.scores)}))
+                     .sort((a,b)=> b.total - a.total);
+  const headers = ["Rank","Photo","Model","Type","Price (฿)","Range / Econ","Safety","Comfort","Brand","Value","Score"];
+  let html = `<thead><tr>${headers.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>`;
+  ranked.forEach((c, i) => {
+    const range = c.specs["Range (NEDC)"] || c.specs["Range (CLTC)"] || c.specs["Range (WLTP)"] || c.specs["Fuel economy"] || c.specs["EV range"] || "–";
+    html += `<tr>
+      <td>#${i+1}</td>
+      <td><img class="thumb" src="${c.image}" alt="${c.name}" data-name="${c.name}" data-full="${c.image}" loading="lazy" /></td>
+      <td><b>${c.name}</b></td>
+      <td><span class="pill ${c.type.toLowerCase()}">${c.type}</span></td>
+      <td>${c.priceDisplay}</td>
+      <td>${range}</td>
+      <td>${c.scores.safety}/10</td>
+      <td>${c.scores.comfort}/10</td>
+      <td>${c.scores.brand}/10</td>
+      <td>${c.scores.value}/10</td>
+      <td><b style="color:var(--accent)">${c.total}</b></td>
+    </tr>`;
+  });
+  html += "</tbody>";
+  document.getElementById('compareTable').innerHTML = html;
+  attachLightbox();
+}
+
+function attachLightbox(){
+  const lb = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lbImg');
+  const lbCap = document.getElementById('lbCaption');
+  document.querySelectorAll('img[data-full]').forEach(img => {
+    img.onclick = () => {
+      lbImg.src = img.dataset.full;
+      lbCap.textContent = img.dataset.name;
+      lb.classList.add('show');
+    };
+  });
+}
+document.getElementById('lightbox').addEventListener('click', e => {
+  if (e.target.id !== 'lbImg') document.getElementById('lightbox').classList.remove('show');
+});
+document.getElementById('lbClose').onclick = () => document.getElementById('lightbox').classList.remove('show');
+document.addEventListener('keydown', e => { if (e.key === 'Escape') document.getElementById('lightbox').classList.remove('show'); });
+
+document.getElementById('filters').addEventListener('click', e => {
+  if (e.target.tagName !== 'BUTTON') return;
+  document.querySelectorAll('#filters button').forEach(b => b.classList.remove('active'));
+  e.target.classList.add('active');
+  renderCards(e.target.dataset.filter);
+});
+
+renderStats();
+renderCards('all');
+renderTable();
+</script>
+</body>
+</html>
